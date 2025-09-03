@@ -1,5 +1,6 @@
 name: CI - Build and Publish Image
 
+
 on:
   push:
     branches: [ "main" ]
@@ -9,7 +10,7 @@ env:
   PROJECT_ID: devops-gke-project
   PROJECT_NUMBER: 18179927040
   GAR_LOCATION: us-central1
-  REPO_NAME: devops-gke-project
+  REPO_NAME: devops-gke-project # Este es el nombre del repositorio en Artifact Registry
   IMAGE_NAME: gke-app-source
 
 jobs:
@@ -37,6 +38,7 @@ jobs:
       - name: Build and upload the image
         uses: docker/build-push-action@v5
         with:
-          context:.
+          context: .
           push: true
-          tags: ${{ env.GAR_LOCATION }}-docker.pkg.dev/${{ env.PROJECT_ID }}/${{ env.REPO_NAME }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
+          # <-- CORRECCIÓN: Se han añadido comillas simples para asegurar que se lea como un solo texto.
+          tags: '${{ env.GAR_LOCATION }}-docker.pkg.dev/${{ env.PROJECT_ID }}/${{ env.REPO_NAME }}/${{ env.IMAGE_NAME }}:${{ github.sha }}'
