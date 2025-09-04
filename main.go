@@ -8,19 +8,19 @@ import (
 )
 
 func main() {
-    // Kubernetes inyecta el nombre del Pod como una variable de entorno.
-    // La leemos para mostrarla en el mensaje.
+    // Kubernetes pass the name of Pod as an environment variable.
+    // Read it to show it within the message.
     podName := os.Getenv("POD_NAME")
     if podName == "" {
-        podName = "desconocido"
+        podName = "unknown"
     }
 
     http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-        fmt.Fprintf(w, "¡Hola, DevOps! Esta respuesta viene del Pod: %s", podName)
+        fmt.Fprintf(w, "¡Hi, DevOps! This response comes from Pod: %s", podName)
     })
 
-    log.Println("Servidor web iniciado en el puerto 8080...")
+    log.Println("Web server starting in port 8080...")
     if err := http.ListenAndServe(":8080", nil); err!= nil {
-        log.Fatalf("Error al iniciar el servidor: %s", err)
+        log.Fatalf("Error when starting server: %s", err)
     }
 }
